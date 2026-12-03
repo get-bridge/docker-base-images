@@ -18,8 +18,11 @@ RUN <<EOT
   chown docker:docker /usr/src/app
   apt-get update
   apt-get install --yes --no-install-recommends \
-    openjdk-21-jdk
+    openjdk-21-jdk=21.0.13.1+2-1~22.04.1
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* /var/cache/*
+
+  # Fail if the installed JRE is not the pinned build
+  [ "$(dpkg-query --show openjdk-21-jre-headless | cut -f2)" = '21.0.13.1+2-1~22.04.1' ]
 
   # Check that java commands work
   [ "$(command -v java)" = '/usr/bin/java' ]
