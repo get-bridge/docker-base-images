@@ -66,10 +66,13 @@ java:
   versions:
     '21':
       java_version: 21
+      # Ubuntu jammy package version; fixes CVE-2026-114938 (USN-9156-1)
+      java_package_version: '21.0.13.1+2-1~22.04.1'
       flavor: jdk
       latest: true
     '21-jre':
       java_version: 21
+      java_package_version: '21.0.13.1+2-1~22.04.1'
       flavor: jre
 
 ## NOTE: versions for node and npm were sourced from here:
